@@ -45,6 +45,8 @@ import { Route as AuthenticatedKabinetMaterialyRouteImport } from './routes/_aut
 import { Route as AuthenticatedKabinetProfilRouteImport } from './routes/_authenticated/kabinet.profil'
 import { Route as AuthenticatedKabinetZakazyRouteImport } from './routes/_authenticated/kabinet.zakazy'
 import { Route as DlyaMasterskihRubrikaRubricRouteImport } from './routes/dlya-masterskih.rubrika.$rubric'
+import { Route as AuthenticatedAdminStatiIndexRouteImport } from './routes/_authenticated/admin.stati.index'
+import { Route as AuthenticatedAdminStatiIdRouteImport } from './routes/_authenticated/admin.stati.$id'
 import { Route as AuthenticatedAdminTovarIdRouteImport } from './routes/_authenticated/admin.tovar.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -239,6 +241,18 @@ const DlyaMasterskihRubrikaRubricRoute =
     path: '/dlya-masterskih/rubrika/$rubric',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AuthenticatedAdminStatiIndexRoute =
+  AuthenticatedAdminStatiIndexRouteImport.update({
+    id: '/stati/',
+    path: '/stati/',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminStatiIdRoute =
+  AuthenticatedAdminStatiIdRouteImport.update({
+    id: '/stati/$id',
+    path: '/stati/$id',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminTovarIdRoute =
   AuthenticatedAdminTovarIdRouteImport.update({
     id: '/tovar/$id',
@@ -282,7 +296,9 @@ export interface FileRoutesByFullPath {
   '/dlya-masterskih/rubrika/$rubric': typeof DlyaMasterskihRubrikaRubricRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/kabinet/': typeof AuthenticatedKabinetIndexRoute
+  '/admin/stati/$id': typeof AuthenticatedAdminStatiIdRoute
   '/admin/tovar/$id': typeof AuthenticatedAdminTovarIdRoute
+  '/admin/stati/': typeof AuthenticatedAdminStatiIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -318,7 +334,9 @@ export interface FileRoutesByTo {
   '/dlya-masterskih/rubrika/$rubric': typeof DlyaMasterskihRubrikaRubricRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/kabinet': typeof AuthenticatedKabinetIndexRoute
+  '/admin/stati/$id': typeof AuthenticatedAdminStatiIdRoute
   '/admin/tovar/$id': typeof AuthenticatedAdminTovarIdRoute
+  '/admin/stati': typeof AuthenticatedAdminStatiIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -358,7 +376,9 @@ export interface FileRoutesById {
   '/dlya-masterskih/rubrika/$rubric': typeof DlyaMasterskihRubrikaRubricRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/kabinet/': typeof AuthenticatedKabinetIndexRoute
+  '/_authenticated/admin/stati/$id': typeof AuthenticatedAdminStatiIdRoute
   '/_authenticated/admin/tovar/$id': typeof AuthenticatedAdminTovarIdRoute
+  '/_authenticated/admin/stati/': typeof AuthenticatedAdminStatiIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -398,7 +418,9 @@ export interface FileRouteTypes {
     | '/dlya-masterskih/rubrika/$rubric'
     | '/admin/'
     | '/kabinet/'
+    | '/admin/stati/$id'
     | '/admin/tovar/$id'
+    | '/admin/stati/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -434,7 +456,9 @@ export interface FileRouteTypes {
     | '/dlya-masterskih/rubrika/$rubric'
     | '/admin'
     | '/kabinet'
+    | '/admin/stati/$id'
     | '/admin/tovar/$id'
+    | '/admin/stati'
   id:
     | '__root__'
     | '/'
@@ -473,7 +497,9 @@ export interface FileRouteTypes {
     | '/dlya-masterskih/rubrika/$rubric'
     | '/_authenticated/admin/'
     | '/_authenticated/kabinet/'
+    | '/_authenticated/admin/stati/$id'
     | '/_authenticated/admin/tovar/$id'
+    | '/_authenticated/admin/stati/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -755,6 +781,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DlyaMasterskihRubrikaRubricRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin/stati/': {
+      id: '/_authenticated/admin/stati/'
+      path: '/stati'
+      fullPath: '/admin/stati/'
+      preLoaderRoute: typeof AuthenticatedAdminStatiIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/stati/$id': {
+      id: '/_authenticated/admin/stati/$id'
+      path: '/stati/$id'
+      fullPath: '/admin/stati/$id'
+      preLoaderRoute: typeof AuthenticatedAdminStatiIdRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/tovar/$id': {
       id: '/_authenticated/admin/tovar/$id'
       path: '/tovar/$id'
@@ -773,7 +813,9 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminZakazyRoute: typeof AuthenticatedAdminZakazyRoute
   AuthenticatedAdminZayavkiRoute: typeof AuthenticatedAdminZayavkiRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+  AuthenticatedAdminStatiIdRoute: typeof AuthenticatedAdminStatiIdRoute
   AuthenticatedAdminTovarIdRoute: typeof AuthenticatedAdminTovarIdRoute
+  AuthenticatedAdminStatiIndexRoute: typeof AuthenticatedAdminStatiIndexRoute
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
@@ -784,7 +826,9 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminZakazyRoute: AuthenticatedAdminZakazyRoute,
   AuthenticatedAdminZayavkiRoute: AuthenticatedAdminZayavkiRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+  AuthenticatedAdminStatiIdRoute: AuthenticatedAdminStatiIdRoute,
   AuthenticatedAdminTovarIdRoute: AuthenticatedAdminTovarIdRoute,
+  AuthenticatedAdminStatiIndexRoute: AuthenticatedAdminStatiIndexRoute,
 }
 
 const AuthenticatedAdminRouteWithChildren =
