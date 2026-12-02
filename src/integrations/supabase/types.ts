@@ -32,7 +32,9 @@ export type Database = {
           title: string
           updated_at: string
           video_url: string | null
+          video_vertical: boolean
         }
+        ComputedFields: never
         Insert: {
           body?: string
           cover_illustrative?: boolean
@@ -50,6 +52,7 @@ export type Database = {
           title: string
           updated_at?: string
           video_url?: string | null
+          video_vertical?: boolean
         }
         Update: {
           body?: string
@@ -68,6 +71,7 @@ export type Database = {
           title?: string
           updated_at?: string
           video_url?: string | null
+          video_vertical?: boolean
         }
         Relationships: []
       }
@@ -78,6 +82,7 @@ export type Database = {
           slug: string
           sort: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           name: string
@@ -97,31 +102,32 @@ export type Database = {
           bank_details: string | null
           created_body: string
           created_subject: string
-          delivery_secret_names: Json
+          delivery_secret_names: NonNullable<Json>
           id: number
           invoice_enabled: boolean
           payment_secret_name: string | null
-          retail_delivery: Json
+          retail_delivery: NonNullable<Json>
           status_body: string
           status_subject: string
           test_mode: boolean
-          wholesale_delivery: Json
+          wholesale_delivery: NonNullable<Json>
           yookassa_enabled: boolean
           yookassa_shop_id: string | null
         }
+        ComputedFields: never
         Insert: {
           bank_details?: string | null
           created_body?: string
           created_subject?: string
-          delivery_secret_names?: Json
+          delivery_secret_names?: NonNullable<Json>
           id?: number
           invoice_enabled?: boolean
           payment_secret_name?: string | null
-          retail_delivery?: Json
+          retail_delivery?: NonNullable<Json>
           status_body?: string
           status_subject?: string
           test_mode?: boolean
-          wholesale_delivery?: Json
+          wholesale_delivery?: NonNullable<Json>
           yookassa_enabled?: boolean
           yookassa_shop_id?: string | null
         }
@@ -129,15 +135,15 @@ export type Database = {
           bank_details?: string | null
           created_body?: string
           created_subject?: string
-          delivery_secret_names?: Json
+          delivery_secret_names?: NonNullable<Json>
           id?: number
           invoice_enabled?: boolean
           payment_secret_name?: string | null
-          retail_delivery?: Json
+          retail_delivery?: NonNullable<Json>
           status_body?: string
           status_subject?: string
           test_mode?: boolean
-          wholesale_delivery?: Json
+          wholesale_delivery?: NonNullable<Json>
           yookassa_enabled?: boolean
           yookassa_shop_id?: string | null
         }
@@ -158,6 +164,7 @@ export type Database = {
           phone: string
           source: string
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           consent: boolean
@@ -213,6 +220,7 @@ export type Database = {
           public_address: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           approved?: boolean
@@ -288,6 +296,7 @@ export type Database = {
           title: string
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string
@@ -315,6 +324,7 @@ export type Database = {
           item_id: string
           tax_percent: number
         }
+        ComputedFields: never
         Insert: {
           actual_margin_percent?: number | null
           cost_price?: number | null
@@ -350,6 +360,7 @@ export type Database = {
           volume_ml: number | null
           weight_g: number | null
         }
+        ComputedFields: never
         Insert: {
           gross_weight_g?: number | null
           id?: string
@@ -390,7 +401,7 @@ export type Database = {
           buyer_type: string
           consent: boolean
           created_at: string
-          customer: Json
+          customer: NonNullable<Json>
           delivery_cost: number | null
           delivery_method: string
           id: string
@@ -405,12 +416,13 @@ export type Database = {
           user_id: string | null
           weight_g: number | null
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string | null
           buyer_type: string
           consent: boolean
           created_at?: string
-          customer: Json
+          customer: NonNullable<Json>
           delivery_cost?: number | null
           delivery_method: string
           id?: string
@@ -430,7 +442,7 @@ export type Database = {
           buyer_type?: string
           consent?: boolean
           created_at?: string
-          customer?: Json
+          customer?: NonNullable<Json>
           delivery_cost?: number | null
           delivery_method?: string
           id?: string
@@ -457,6 +469,7 @@ export type Database = {
           sort: number
           title: string
         }
+        ComputedFields: never
         Insert: {
           category_slug?: string | null
           icon?: string
@@ -487,6 +500,7 @@ export type Database = {
           sort: number
           url: string
         }
+        ComputedFields: never
         Insert: {
           alt?: string | null
           id?: string
@@ -523,6 +537,7 @@ export type Database = {
           slug: string
           sort: number
         }
+        ComputedFields: never
         Insert: {
           color?: string
           id?: string
@@ -545,6 +560,7 @@ export type Database = {
           recommended_id: string
           sort: number
         }
+        ComputedFields: never
         Insert: {
           product_id: string
           recommended_id: string
@@ -591,6 +607,7 @@ export type Database = {
           wildberries_url: string | null
           yandex_market_url: string | null
         }
+        ComputedFields: never
         Insert: {
           avito_url?: string | null
           gross_weight_g?: number | null
@@ -644,7 +661,7 @@ export type Database = {
           composition: string | null
           created_at: string
           cure_time: string | null
-          faq: Json
+          faq: NonNullable<Json>
           has_dilution_calc: boolean
           id: string
           is_hit: boolean
@@ -660,17 +677,19 @@ export type Database = {
           status: Database["public"]["Enums"]["product_status"]
           suitable_for: string[]
           updated_at: string
-          usage_steps: Json
+          usage_steps: NonNullable<Json>
           video_url: string | null
+          video_vertical: boolean
           warnings: string | null
         }
+        ComputedFields: never
         Insert: {
           auto_pricing?: boolean
           category_id?: string | null
           composition?: string | null
           created_at?: string
           cure_time?: string | null
-          faq?: Json
+          faq?: NonNullable<Json>
           has_dilution_calc?: boolean
           id?: string
           is_hit?: boolean
@@ -686,8 +705,9 @@ export type Database = {
           status?: Database["public"]["Enums"]["product_status"]
           suitable_for?: string[]
           updated_at?: string
-          usage_steps?: Json
+          usage_steps?: NonNullable<Json>
           video_url?: string | null
+          video_vertical?: boolean
           warnings?: string | null
         }
         Update: {
@@ -696,7 +716,7 @@ export type Database = {
           composition?: string | null
           created_at?: string
           cure_time?: string | null
-          faq?: Json
+          faq?: NonNullable<Json>
           has_dilution_calc?: boolean
           id?: string
           is_hit?: boolean
@@ -712,8 +732,9 @@ export type Database = {
           status?: Database["public"]["Enums"]["product_status"]
           suitable_for?: string[]
           updated_at?: string
-          usage_steps?: Json
+          usage_steps?: NonNullable<Json>
           video_url?: string | null
+          video_vertical?: boolean
           warnings?: string | null
         }
         Relationships: [
@@ -758,6 +779,7 @@ export type Database = {
           wildberries_url: string | null
           yandex_market_url: string | null
         }
+        ComputedFields: never
         Insert: {
           avito_url?: string | null
           contact_email?: string | null
@@ -818,6 +840,7 @@ export type Database = {
           product_id: string | null
           topic: string
         }
+        ComputedFields: never
         Insert: {
           consent: boolean
           created_at?: string
@@ -852,6 +875,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -874,6 +898,7 @@ export type Database = {
           ozon_price: number | null
           variant_id: string
         }
+        ComputedFields: never
         Insert: {
           base_price?: number | null
           cost_price?: number | null
@@ -923,6 +948,7 @@ export type Database = {
           source: string | null
           status: Database["public"]["Enums"]["lead_status"]
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string | null
           business_type: string
@@ -974,6 +1000,7 @@ export type Database = {
           quantity_multiplier: number | null
           sort: number
         }
+        ComputedFields: never
         Insert: {
           discount_percent: number
           id?: string
@@ -998,7 +1025,7 @@ export type Database = {
     }
     Functions: {
       admin_account_choices: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           email: string
           user_id: string
@@ -1014,8 +1041,8 @@ export type Database = {
         Returns: number
       }
       cart_quote: { Args: { _items: Json }; Returns: Json }
-      checkout_options: { Args: never; Returns: Json }
-      claim_first_admin: { Args: never; Returns: boolean }
+      checkout_options: { Args: Record<PropertyKey, never>; Returns: Json }
+      claim_first_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       dealer_quote: {
         Args: { _quantity: number; _variant_id: string }
         Returns: Json
@@ -1039,7 +1066,7 @@ export type Database = {
         Returns: Json
       }
       public_dealers: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           city: string
           company: string

@@ -14,8 +14,9 @@ export const Route = createFileRoute('/dlya-masterskih/rubrika/$rubric')({
 });
 
 function Rubric() {
-  const { rubric } = Route.useParams(); const r = RUBRICS.find(x => x.slug === rubric)!;
+  const { rubric } = Route.useParams(); const r = RUBRICS.find(x => x.slug === rubric);
   const { data } = useSuspenseQuery(articlesQuery(rubric));
+  if (!r) return null;
   return <PageShell title={r.name} lead={r.text} crumbs={[{ label: 'Для мастерских', to: '/dlya-masterskih' }, { label: r.name }]}>
     <RubricNav active={rubric} />
     {data.length > 0 ? <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{data.map(a => <ArticleCard key={a.slug} a={a} />)}</div> : <p className="mt-8 text-muted-foreground">Материалы рубрики готовятся.</p>}

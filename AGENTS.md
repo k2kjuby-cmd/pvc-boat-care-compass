@@ -28,3 +28,7 @@
 - Cart stores only variant IDs and quantities locally; database RPCs authoritatively quote and atomically snapshot orders with verified request ownership, while private item margins remain admin-only.
 - Checkout provider settings store secret references, never credential values; payments and shipping remain simulated until real adapters are connected.
 - Dealer cabinet lives under `/_authenticated/kabinet`; dealers get access only via admin-sent invite links after lead approval, profile edits go through `dealer_update_profile` and the public map reads only consented+enabled dealers via `public_dealers()` — so dealers cannot change their own access or pricing.
+
+- Articles use public published-only server queries and authenticated admin reads/writes under RLS; drafts never appear in public lists, related links or sitemap.
+- Article bodies use a small text/heading/photo format rendered as React nodes with no raw HTML; photos reuse the private image bucket and signed URLs.
+- Videos share a provider allowlist parser and responsive player; a source link is always present because cross-origin private-player failures cannot be reliably detected.

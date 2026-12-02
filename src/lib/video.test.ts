@@ -7,5 +7,6 @@ describe('parseVideo', () => {
   it('vk video', () => expect(parseVideo('https://vkvideo.ru/video-123_456')?.embed).toBe('https://vkvideo.ru/video_ext.php?oid=-123&id=456'));
   it('vk clip is vertical', () => expect(parseVideo('https://vk.com/clip-1_2')?.vertical).toBe(true));
   it('other hosts rejected', () => expect(parseVideo('https://example.com/v.mp4')).toBeNull());
+  it('manual vertical format for a regular VK video', () => expect(parseVideo('https://vkvideo.ru/video-123_456', true)?.vertical).toBe(true));
   it('empty hidden', () => expect(parseVideo('')).toBeNull());
 });

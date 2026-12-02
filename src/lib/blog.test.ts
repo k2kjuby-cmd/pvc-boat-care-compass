@@ -7,5 +7,5 @@ describe('parseBody', () => {
     expect(b[2]).toMatchObject({ illustrative: false, caption: 'До ремонта' });
     expect(b[3]).toMatchObject({ illustrative: true, caption: 'Схема' });
   });
-  it('non-https images stay text', () => expect(parseBody('![x](http://a.ru/b.jpg)')[0]!.t).toBe('p'));
+  it('non-https images stay text', () => expect(parseBody('![x](http://a.ru/b.jpg)')[0]?.t).toBe('p'));
 });

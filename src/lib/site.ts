@@ -83,9 +83,9 @@ export function seo(title: string, description: string, path: string) {
       { property: "og:title", content: full },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: path },
+      { property: "og:url", content: `https://pvc-boat-care-compass.lovable.app${path}` },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: path }],
+    links: [{ rel: "canonical", href: `https://pvc-boat-care-compass.lovable.app${path}` }],
   };
 }

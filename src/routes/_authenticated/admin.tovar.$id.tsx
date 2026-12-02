@@ -245,6 +245,7 @@ function Editor() {
           <F label="Состав"><Textarea rows={2} value={p.composition ?? ""} onChange={txt("composition")} placeholder={TBA} /></F>
           <F label="Срок выдержки"><Input value={p.cure_time ?? ""} onChange={txt("cure_time")} placeholder={TBA} /></F>
           <F label="Ссылка на видео (VK Видео, Rutube, YouTube)"><Input value={p.video_url ?? ""} onChange={txt("video_url")} placeholder="https://rutube.ru/video/…" /></F>
+          <label className="flex items-center gap-2 text-sm"><Checkbox checked={p.video_vertical ?? false} onCheckedChange={v => setP(prev => ({ ...prev, video_vertical: v === true }))} />Вертикальный ролик</label>
         </div>
       </Block>
 

@@ -10,7 +10,7 @@ export const getRouter = () => {
     context: { queryClient },
     scrollRestoration: true,
     defaultPreloadStaleTime: 0,
-    dehydrate: () => ({ queryState: JSON.stringify(dehydrate(queryClient, { shouldDehydrateQuery: q => q.state.status === "success" && ["site-settings", "catalog", "taxonomy", "product"].includes(String(q.queryKey[0])) })) }),
+    dehydrate: () => ({ queryState: JSON.stringify(dehydrate(queryClient, { shouldDehydrateQuery: q => q.state.status === "success" && ["site-settings", "catalog", "taxonomy", "product", "articles", "article"].includes(String(q.queryKey[0])) })) }),
     hydrate: (state) => { hydrate(queryClient, JSON.parse(state.queryState)); },
   });
 

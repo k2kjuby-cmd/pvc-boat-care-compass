@@ -79,7 +79,7 @@ function ProductPage() {
   const packaging = visibleImages.filter((i) => i.kind === "label" || i.kind === "package");
   const markets = v ? MARKETS.filter((m) => v[m.key]) : [];
   const isSoon = p.status === "soon";
-  const video = parseVideo(p.video_url);
+  const video = parseVideo(p.video_url, p.video_vertical);
   const suitable = PRODUCT_TYPES.filter((t) => p.suitable_for.includes(t.value));
   const crumbs = [{ label: "Каталог", to: "/katalog" }, ...(p.category ? [{ label: p.category.name, to: "/katalog", search: { zadacha: p.category.slug } }] : []), { label: p.name }];
 
