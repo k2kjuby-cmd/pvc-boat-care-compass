@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { retailPrice, wholesalePrice, bestLevel } from './pricing';
+import { retailPrice, wholesalePrice, bestLevel, publicPrice, canUseWholesalePrice } from './pricing';
 describe('розничная сетка', () => {
   const anti = { auto_pricing: true, reference_volume_ml: 500, reference_price: 2000, pricing_step_percent: 10 };
   it('Антипрокол: линейные 10 пунктов', () => { expect([300,1000,5000].map(v => retailPrice(anti,v,false,null))).toEqual([1320,3600,16000]); });

@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Droplet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatPrice, type CardProduct, type LineColor } from "@/lib/catalog";
+import { publicPrice } from "@/lib/pricing";
 
 const lineCls: Record<LineColor, string> = {
   lite: "bg-lite/15 text-lite",
@@ -24,6 +25,7 @@ export function ImagePlaceholder({ className = "" }: { className?: string }) {
 }
 
 export function ProductCard({ p }: { p: CardProduct }) {
+  const price = publicPrice(p.status, p.minPrice);
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition hover:border-primary">
       <Link to="/katalog/$slug" params={{ slug: p.slug }} className="relative block aspect-square overflow-hidden">

@@ -657,6 +657,7 @@ export type Database = {
       products: {
         Row: {
           auto_pricing: boolean
+          available_for_wholesale: boolean
           category_id: string | null
           composition: string | null
           created_at: string
@@ -685,6 +686,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           auto_pricing?: boolean
+          available_for_wholesale?: boolean
           category_id?: string | null
           composition?: string | null
           created_at?: string
@@ -712,6 +714,7 @@ export type Database = {
         }
         Update: {
           auto_pricing?: boolean
+          available_for_wholesale?: boolean
           category_id?: string | null
           composition?: string | null
           created_at?: string

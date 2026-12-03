@@ -22,3 +22,9 @@ export function wholesalePrice(retail: number, rule: WholesaleRule, discount: nu
 export function bestLevel(levels: Level[], quantity: number, minimum: number, manualId: string | null = null) {
   return levels.filter(l => (!l.manual_only && (l.quantity_multiplier == null || quantity >= minimum * l.quantity_multiplier)) || l.id === manualId).sort((a,b) => b.discount_percent - a.discount_percent)[0] ?? null;
 }
+export function publicPrice(status: "published" | "soon" | "hidden", price: number | null | undefined) {
+  return status === "published" && price != null ? Number(price) : null;
+}
+export function canUseWholesalePrice(isDealer: boolean, availableForWholesale: boolean) {
+  return isDealer && availableForWholesale;
+}

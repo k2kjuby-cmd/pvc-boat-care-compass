@@ -23,7 +23,7 @@ type V = Database["public"]["Tables"]["product_variants"]["Row"];
 type I = Database["public"]["Tables"]["product_images"]["Row"];
 const TBA = "будет добавлено";
 
-const emptyProduct = (): Partial<P> => ({ name: "", slug: "", status: "hidden", is_hit: false, has_dilution_calc: false, suitable_for: ["boat"], usage_steps: [], faq: [], sort: 0 });
+const emptyProduct = (): Partial<P> => ({ name: "", slug: "", status: "hidden", is_hit: false, available_for_wholesale: true, has_dilution_calc: false, suitable_for: ["boat"], usage_steps: [], faq: [], sort: 0 });
 
 function Editor() {
   const { id } = Route.useParams();

@@ -20,13 +20,13 @@ export type Faq = { q: string; a: string };
 
 export type CardProduct = {
   id: string; slug: string; name: string; short_description: string | null;
-  status: "published" | "soon" | "hidden"; is_hit: boolean; suitable_for: string[];
+  status: "published" | "soon" | "hidden"; is_hit: boolean; suitable_for: string[]; available_for_wholesale: boolean;
   line: { name: string; color: LineColor } | null;
   category: { slug: string; name: string } | null;
   minPrice: number | null; volumes: number[]; image: string | null;
 };
 
-export const CARD_SELECT = "id,slug,name,short_description,status,is_hit,suitable_for,sort,product_lines(name,color),categories(slug,name),product_variants(volume_ml,price,image_url,sort),product_images(url,kind,sort)";
+export const CARD_SELECT = "id,slug,name,short_description,status,is_hit,suitable_for,available_for_wholesale,sort,product_lines(name,color),categories(slug,name),product_variants(volume_ml,price,image_url,sort),product_images(url,kind,sort)";
 
 export type RawCard = {
   id: string; slug: string; name: string; short_description: string | null; status: CardProduct["status"]; is_hit: boolean; suitable_for: string[];

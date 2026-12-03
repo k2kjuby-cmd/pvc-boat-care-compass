@@ -39,7 +39,8 @@ export const getDealerCatalog = createServerFn({ method: 'POST' })
   .handler(async ({ data, context }): Promise<DealerRow[]> => {
     const { data: account } = await context.supabase.from('dealer_accounts').select('approved').eq('user_id', context.userId).maybeSingle();
     if (!account?.approved) throw new Error('Доступ только одобренным дилерам');
-    const { data: variants, error } = await context.supabase.from('product_variants').select('id,volume_ml,weight_g,sku,sort,sold_on_site,products!inner(name,slug,status,sort)').eq('products.status', 'published').eq('sold_on_site', true);
+    const { data: variants: rawVariants, error } = await context.supabase.from('product_variants').select('id,volume_ml,weight_g,sku,sort,sold_on_site,products!inner(name,slug,status,sort,available_for_wholesale)').eq('products.status', 'published').eq('products.available_for_wholesale', true).eq('sold_on_site', true);
+    const variants = rawVariants;
     if (error) throw error;
     const sorted = (variants ?? []).sort((a, b) => a.products.sort - b.products.sort || a.sort - b.sort);
     const rows = await Promise.all(sorted.map(async v => {

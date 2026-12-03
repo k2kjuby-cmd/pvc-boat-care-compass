@@ -10,7 +10,7 @@ export const getDealerQuote = createServerFn({method:'POST'}).middleware([requir
 export const getDealerPriceList = createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).handler(async({context})=>{
   const {data:account}=await context.supabase.from('dealer_accounts').select('approved').eq('user_id',context.userId).maybeSingle();
   if(!account?.approved)throw new Error('Доступ только одобренным дилерам');
-  const {data:variants,error}=await context.supabase.from('product_variants').select('id,volume_ml,weight_g,sku,products!inner(name,status)').eq('products.status','published');
+  const {data:variants,error}=await context.supabase.from('product_variants').select('id,volume_ml,weight_g,sku,products!inner(name,status,available_for_wholesale)').eq('products.status','published').eq('products.available_for_wholesale',true);
   if(error)throw error;
   const rows=await Promise.all((variants??[]).map(async v=>{
     const {data:q,error:e}=await context.supabase.rpc('dealer_quote',{_variant_id:v.id,_quantity:1});

@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/admin/import")({ head:()=>seo("Импорт и экспорт", "Обмен товарами, фасовками и ценами НеСдует.", "/admin/import"), component: ImportExport });
 
-const COLS = ["slug", "name", "line", "category", "status", "is_hit", "short_description", "volume_ml", "weight_g", "sku", "price", "stock", "gross_weight_g", "sold_on_site", "ozon_url", "wildberries_url", "avito_url", "yandex_market_url", "image_url", "auto_pricing", "reference_volume_ml", "reference_price", "pricing_step_percent", "retail_override", "base_price", "minimum_quantity", "ozon_price", "max_discount_percent", "cost_price", "minimum_margin_percent"] as const;
+const COLS = ["slug", "name", "line", "category", "status", "is_hit", "available_for_wholesale", "short_description", "volume_ml", "weight_g", "sku", "price", "stock", "gross_weight_g", "sold_on_site", "ozon_url", "wildberries_url", "avito_url", "yandex_market_url", "image_url", "auto_pricing", "reference_volume_ml", "reference_price", "pricing_step_percent", "retail_override", "base_price", "minimum_quantity", "ozon_price", "max_discount_percent", "cost_price", "minimum_margin_percent"] as const;
 type Row = Partial<Record<(typeof COLS)[number], string | number | boolean | null>>;
 
 const s = (v: unknown) => (v == null || v === "" ? null : String(v).trim());
@@ -22,7 +22,7 @@ function ImportExport() {
 
   async function exportFile(type: "xlsx" | "csv") {
     const XLSX = await import("xlsx");
-    const { data } = await supabase.from("products").select("slug,name,status,is_hit,short_description,product_lines(slug),categories(slug),auto_pricing,reference_volume_ml,reference_price,pricing_step_percent,product_variants(*)").order("sort");
+    const { data } = await supabase.from("products").select("slug,name,status,is_hit,available_for_wholesale,short_description,product_lines(slug),categories(slug),auto_pricing,reference_volume_ml,reference_price,pricing_step_percent,product_variants(*)").order("sort");
     const {data:wholesale,error:wError}=await supabase.from("variant_wholesale").select("*");
     if(wError){toast.error(wError.message);return;}
     const rows: Row[] = [];

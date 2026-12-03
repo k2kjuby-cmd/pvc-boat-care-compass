@@ -15,8 +15,9 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { productQuery, formatPrice, formatVolume, PRODUCT_TYPES, type ProductImage } from "@/lib/catalog";
 import { seo } from "@/lib/site";
-import { DealerPrice } from "@/components/catalog/DealerPrice";
+import { DealerPrice, useDealerAccess } from "@/components/catalog/DealerPrice";
 import { useCart } from "@/components/catalog/CartProvider";
+import { publicPrice } from "@/lib/pricing";
 
 export const Route = createFileRoute("/katalog/$slug")({
   loader: async ({ context, params }) => {

@@ -71,6 +71,20 @@
       "when": 1796333082868,
       "tag": "0009_tighten_public_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796334362699,
+      "tag": "0010_add_wholesale_availability",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796334410749,
+      "tag": "0011_fix_cart_wholesale_availability",
+      "breakpoints": true
     }
   ]
 }
