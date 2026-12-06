@@ -27,7 +27,7 @@ function ImportExport() {
     if(wError){toast.error(wError.message);return;}
     const rows: Row[] = [];
     for (const p of data ?? []) {
-      const base = { auto_pricing:p.auto_pricing,reference_volume_ml:p.reference_volume_ml,reference_price:p.reference_price,pricing_step_percent:p.pricing_step_percent,slug: p.slug, name: p.name, line: p.product_lines?.slug ?? "", category: p.categories?.slug ?? "", status: p.status, is_hit: p.is_hit, short_description: p.short_description ?? "" };
+      const base = { auto_pricing:p.auto_pricing,reference_volume_ml:p.reference_volume_ml,reference_price:p.reference_price,pricing_step_percent:p.pricing_step_percent,slug: p.slug, name: p.name, line: p.product_lines?.slug ?? "", category: p.categories?.slug ?? "", status: p.status, is_hit: p.is_hit, available_for_wholesale: p.available_for_wholesale, short_description: p.short_description ?? "" };
       const vs = p.product_variants.length ? p.product_variants : [null];
       for (const v of vs) { const w=wholesale?.find(x=>x.variant_id===v?.id); rows.push({ ...base, ...(w?{base_price:w.base_price,minimum_quantity:w.minimum_quantity,ozon_price:w.ozon_price,max_discount_percent:w.max_discount_percent,cost_price:w.cost_price,minimum_margin_percent:w.minimum_margin_percent}:{}), ...(v ? { retail_override:v.retail_override,volume_ml: v.volume_ml, weight_g: v.weight_g, sku: v.sku, price: v.price, stock: v.stock, gross_weight_g: v.gross_weight_g, sold_on_site: v.sold_on_site, ozon_url: v.ozon_url, wildberries_url: v.wildberries_url, avito_url: v.avito_url, yandex_market_url: v.yandex_market_url, image_url: v.image_url } : {}) }); }
     }
@@ -61,6 +61,7 @@ function ImportExport() {
             category_id: cats?.find((c) => c.slug === s(r.category))?.id ?? null,
             status: (status === "published" || status === "soon" || status === "hidden" ? status : "hidden") as "published" | "soon" | "hidden",
             is_hit: b(r.is_hit), short_description: s(r.short_description),
+            ...(r.available_for_wholesale!=null?{available_for_wholesale:b(r.available_for_wholesale)}:{}),
             ...(r.auto_pricing!=null?{auto_pricing:b(r.auto_pricing)}:{}),
             ...(r.reference_volume_ml!=null?{reference_volume_ml:n(r.reference_volume_ml)}:{}),
             ...(r.reference_price!=null?{reference_price:n(r.reference_price)}:{}),

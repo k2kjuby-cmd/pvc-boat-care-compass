@@ -29,7 +29,7 @@ export type CardProduct = {
 export const CARD_SELECT = "id,slug,name,short_description,status,is_hit,suitable_for,available_for_wholesale,sort,product_lines(name,color),categories(slug,name),product_variants(volume_ml,price,image_url,sort),product_images(url,kind,sort)";
 
 export type RawCard = {
-  id: string; slug: string; name: string; short_description: string | null; status: CardProduct["status"]; is_hit: boolean; suitable_for: string[];
+  id: string; slug: string; name: string; short_description: string | null; status: CardProduct["status"]; is_hit: boolean; suitable_for: string[]; available_for_wholesale: boolean;
   product_lines: { name: string; color: string } | null;
   categories: { slug: string; name: string } | null;
   product_variants: { volume_ml: number | null; price: number | null; image_url: string | null; sort: number }[];
@@ -40,7 +40,7 @@ export function toCard(r: RawCard): CardProduct {
   const prices = r.product_variants.map((v) => v.price).filter((p): p is number => p != null);
   const photos = [...r.product_images].filter((i) => i.kind === "photo").sort((a, b) => a.sort - b.sort);
   return {
-    id: r.id, slug: r.slug, name: r.name, short_description: r.short_description, status: r.status, is_hit: r.is_hit, suitable_for: r.suitable_for ?? [],
+    id: r.id, slug: r.slug, name: r.name, short_description: r.short_description, status: r.status, is_hit: r.is_hit, suitable_for: r.suitable_for ?? [], available_for_wholesale: r.available_for_wholesale,
     line: r.product_lines ? { name: r.product_lines.name, color: r.product_lines.color as LineColor } : null,
     category: r.categories,
     minPrice: prices.length ? Math.min(...prices.map(Number)) : null,

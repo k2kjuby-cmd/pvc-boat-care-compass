@@ -8,10 +8,12 @@ describe('розничная сетка', () => {
   it('ручная цена отключает расчёт', () => { expect(retailPrice(anti,300,true,999)).toBe(999); });
   it('одиночные цены остаются отдельными', () => { expect(retailPrice({auto_pricing:false},40,false,250)).toBe(250); });
   it('округление до рублей', () => { expect(retailPrice({...anti,reference_price:2001},300,false,null)).toBe(1321); });
+  it('у статуса «Скоро» публичной цены нет', () => { expect(publicPrice('soon',300)).toBeNull(); expect(publicPrice('published',300)).toBe(300); });
 });
 describe('опт', () => {
   it('минимум при 30% и 6% = себестоимость / 0,64', () => { const q=wholesalePrice(2000,{cost_price:640,minimum_margin_percent:30},50,6); expect(q.minimum).toBe(1000); expect(q.margin).toBeCloseTo(30); });
-  it('ограничение отвердителя 35% раньше минимума', () => { expect(wholesalePrice(400,{max_discount_percent:35},50).price).toBe(260); });
+  it('максимальная скидка ограничивает ступень', () => { expect(wholesalePrice(1000,{max_discount_percent:35},50).price).toBe(650); });
+  it('товар вне опта не получает дилерскую цену', () => { expect(canUseWholesalePrice(true,false)).toBe(false); expect(canUseWholesalePrice(true,true)).toBe(true); expect(canUseWholesalePrice(false,true)).toBe(false); });
   it('защита маржи после скидки', () => { const q=wholesalePrice(1000,{cost_price:640},50); expect(q.price).toBe(1000); expect(q.limited).toBe(true); });
   it('недопустимый знаменатель отклоняется', () => { expect(()=>wholesalePrice(1000,{minimum_margin_percent:94},15,6)).toThrow(); });
   const levels=[{id:'d',name:'Дилер',discount_percent:15,quantity_multiplier:null,manual_only:false,sort:0},{id:'1',name:'Опт 1',discount_percent:25,quantity_multiplier:1,manual_only:false,sort:1},{id:'2',name:'Опт 2',discount_percent:35,quantity_multiplier:2,manual_only:false,sort:2},{id:'x',name:'Дистрибьютор',discount_percent:50,quantity_multiplier:null,manual_only:true,sort:3}];

@@ -78,6 +78,7 @@ function Editor() {
     for (const [i,v] of variants.entries()) {
       const w = wholesale[v.id ?? `new-${i}`] ?? {};
       const price = retailPrice(p,v.volume_ml,v.retail_override,v.price);
+      if (p.available_for_wholesale === false) continue;
       try { if(price!=null) { for(const l of priceMeta.data?.levels??[]) wholesalePrice(price,w,l.discount_percent,priceMeta.data?.tax??6);
         if(w.cost_price!=null) { const candidates=[price,w.base_price].filter((x):x is number=>x!=null); if(candidates.some(x=>x<=0 || (x-x*(priceMeta.data?.tax??6)/100-Number(w.cost_price))/x*100 < (w.minimum_margin_percent??30))) warnings.push(`${v.volume_ml??""} мл: маржа ниже минимальной`); }
       }} catch(e) { toast.error((e as Error).message); return; }
@@ -166,6 +167,7 @@ function Editor() {
           <div className="md:col-span-2"><F label="Краткое описание"><Input value={p.short_description ?? ""} onChange={txt("short_description")} placeholder={TBA} /></F></div>
           <div className="flex flex-wrap gap-6 md:col-span-2">
             <Check label="Хит (на главной)" v={!!p.is_hit} on={(v) => set("is_hit", v)} />
+            <Check label="Доступен для опта" v={p.available_for_wholesale !== false} on={(v) => set("available_for_wholesale", v)} />
             <Check label="Калькулятор разведения" v={!!p.has_dilution_calc} on={(v) => set("has_dilution_calc", v)} />
           </div>
           <div className="md:col-span-2">
@@ -210,7 +212,7 @@ function Editor() {
                   <Check label="Продаётся на сайте" v={v.sold_on_site !== false} on={(x) => up("sold_on_site", x)} />
                   <Button size="icon" variant="ghost" onClick={() => setVariants((xs) => xs.filter((_, j) => j !== i))} aria-label="Удалить фасовку"><Trash2 /></Button>
                 </div>
-                <WholesaleFields value={wholesale[v.id??`new-${i}`]??{}} onChange={w=>setWholesale(x=>({...x,[v.id??`new-${i}`]:w}))} retail={retailPrice(p,v.volume_ml,v.retail_override,v.price)} tax={priceMeta.data?.tax??6} levels={priceMeta.data?.levels??[]}/>
+                {p.available_for_wholesale !== false && <WholesaleFields value={wholesale[v.id??`new-${i}`]??{}} onChange={w=>setWholesale(x=>({...x,[v.id??`new-${i}`]:w}))} retail={retailPrice(p,v.volume_ml,v.retail_override,v.price)} tax={priceMeta.data?.tax??6} levels={priceMeta.data?.levels??[]}/>}
               </div>
             );
           })}

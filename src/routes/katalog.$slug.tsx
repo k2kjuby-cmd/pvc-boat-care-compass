@@ -65,7 +65,9 @@ function ProductPage() {
   const { data: p } = useSuspenseQuery(productQuery(slug));
   const [vi, setVi] = useState(0);
   const [zoom, setZoom] = useState<string | null>(null);
+  const dealerAccess = useDealerAccess();
   if (!p) return null;
+  const isDealer = dealerAccess.data === true;
 
   const v = p.variants[vi];
   // Узкие этикетки не показываем в галерее (правило бренда: только широкая этикетка и фото тары)
@@ -80,6 +82,8 @@ function ProductPage() {
   const packaging = visibleImages.filter((i) => i.kind === "label" || i.kind === "package");
   const markets = v ? MARKETS.filter((m) => v[m.key]) : [];
   const isSoon = p.status === "soon";
+  const shownPrice = publicPrice(p.status, v?.price);
+  const recommended = dealerAccess.isLoading ? [] : p.recommended.filter((r) => !isDealer || r.available_for_wholesale);
   const video = parseVideo(p.video_url, p.video_vertical);
   const suitable = PRODUCT_TYPES.filter((t) => p.suitable_for.includes(t.value));
   const crumbs = [{ label: "Каталог", to: "/katalog" }, ...(p.category ? [{ label: p.category.name, to: "/katalog", search: { zadacha: p.category.slug } }] : []), { label: p.name }];
@@ -91,11 +95,11 @@ function ProductPage() {
     description: p.short_description ?? undefined,
     image: gallery.map((g) => g.url).filter((u) => u.startsWith("https://")),
     brand: { "@type": "Brand", name: "НеСдует" },
-    ...(v?.price != null
+    ...(shownPrice != null
       ? {
           offers: {
             "@type": "Offer",
-            price: Number(v.price),
+            price: shownPrice,
             priceCurrency: "RUB",
             availability: "https://schema.org/InStock",
           },
@@ -147,8 +151,8 @@ function ProductPage() {
             </div>
           )}
 
-          {v?.price != null && <div className="mt-6 font-display text-4xl">{formatPrice(Number(v.price))}</div>}
-          {!isSoon && v && <DealerPrice key={v.id} variantId={v.id} />}
+          {shownPrice != null && <div className="mt-6 font-display text-4xl">{formatPrice(shownPrice)}</div>}
+          {!isSoon && v && p.available_for_wholesale && <DealerPrice key={v.id} variantId={v.id} />}
 
           {isSoon ? (
             <div className="mt-6 rounded-2xl border border-armor/40 bg-card p-5">
@@ -264,9 +268,9 @@ function ProductPage() {
         </Section>
       )}
 
-      {p.recommended.length > 0 && (
+      {recommended.length > 0 && (
         <Section title="Рекомендуем к этому товару">
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">{p.recommended.map((r) => <ProductCard key={r.id} p={r} />)}</div>
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">{recommended.map((r) => <ProductCard key={r.id} p={r} />)}</div>
         </Section>
       )}
 
