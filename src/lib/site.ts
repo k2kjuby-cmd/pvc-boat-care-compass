@@ -76,14 +76,15 @@ export function marketplaceLinks(s: SiteSettings) {
 
 export const VERIFICATION = { yandex: "verification_id_here", google: "verification_id_here" };
 
-export function seo(title: string, description: string, path: string, image?: string) {
+export function seo(title: string, description: string, path: string, og: { title?: string; description?: string; image?: string } = {}) {
+  const image = og.image;
   const full = title.includes(SITE_NAME) ? title : `${title} — ${SITE_NAME}`;
   return {
     meta: [
       { title: full },
       { name: "description", content: description },
-      { property: "og:title", content: full },
-      { property: "og:description", content: description },
+      { property: "og:title", content: og.title ?? full },
+      { property: "og:description", content: og.description ?? description },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `https://pvc-boat-care-compass.lovable.app${path}` },
       { name: "twitter:card", content: "summary_large_image" },
