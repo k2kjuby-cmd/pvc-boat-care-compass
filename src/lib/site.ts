@@ -74,8 +74,10 @@ export function marketplaceLinks(s: SiteSettings) {
   ].filter((m): m is { name: string; url: string } => !!m.url && m.url.trim() !== "");
 }
 
-export function seo(title: string, description: string, path: string) {
-  const full = `${title} — ${SITE_NAME}`;
+export const VERIFICATION = { yandex: "verification_id_here", google: "verification_id_here" };
+
+export function seo(title: string, description: string, path: string, image?: string) {
+  const full = title.includes(SITE_NAME) ? title : `${title} — ${SITE_NAME}`;
   return {
     meta: [
       { title: full },
@@ -85,6 +87,7 @@ export function seo(title: string, description: string, path: string) {
       { property: "og:type", content: "website" },
       { property: "og:url", content: `https://pvc-boat-care-compass.lovable.app${path}` },
       { name: "twitter:card", content: "summary_large_image" },
+      ...(image ? [{ property: "og:image", content: image }, { name: "twitter:image", content: image }] : []),
     ],
     links: [{ rel: "canonical", href: `https://pvc-boat-care-compass.lovable.app${path}` }],
   };

@@ -14,7 +14,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { seo } from "@/lib/site";
 
 export const Route = createFileRoute("/optovikam")({
-  head: () => seo("Оптовикам", "Оптовые поставки средств ухода и ремонта ПВХ-лодок НеСдует для магазинов, прокатов, мастерских и дилеров. Оставьте заявку на прайс.", "/optovikam"),
+  head: () => seo("Антипрокол ПВХ оптом — НеСдует для дилеров", "Антипрокол ПВХ оптом для магазинов, прокатов и мастерских. Отправка из Москвы, доставка ТК по России. Запросите оптовый прайс!", "/optovikam"),
   validateSearch: (s: Record<string, unknown>): { utm_source?: string } => (typeof s["utm_source"] === "string" ? { utm_source: s["utm_source"] } : {}),
   component: Wholesale,
 });
@@ -78,7 +78,7 @@ function Wholesale() {
   }
 
   return (
-    <PageShell title="Оптовикам" lead="Работаем с магазинами, прокатами, мастерскими и дилерами. Оставьте заявку — менеджер проверит её и пришлёт оптовый прайс." crumbs={[{ label: "Оптовикам" }]}>
+    <PageShell title="Антипрокол ПВХ оптом" lead="Работаем с магазинами, прокатами, мастерскими и дилерами. Оставьте заявку — менеджер проверит её и пришлёт оптовый прайс." crumbs={[{ label: "Оптовикам" }]}>
       <section>
         <h2 className="text-2xl uppercase">Преимущества</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

@@ -32,3 +32,4 @@
 - Articles use public published-only server queries and authenticated admin reads/writes under RLS; drafts never appear in public lists, related links or sitemap.
 - Article bodies use a small text/heading/photo format rendered as React nodes with no raw HTML; photos reuse the private image bucket and signed URLs.
 - Videos share a provider allowlist parser and responsive player; a source link is always present because cross-origin private-player failures cannot be reliably detected.
+- Search-engine verification tag values live in `VERIFICATION` in `src/lib/site.ts` — placeholders until the owner provides real codes.

@@ -3,3 +3,8 @@ Allow: /
 Disallow: /api/
 Disallow: /admin
 Disallow: /auth
+Disallow: /kabinet
+Disallow: /korzina
+Disallow: /oformlenie
+
+Sitemap: https://pvc-boat-care-compass.lovable.app/sitemap.xml

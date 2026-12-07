@@ -16,7 +16,7 @@ export const Route = createFileRoute("/katalog/")({
     if (Number.isFinite(v) && v > 0) out.obyem = v;
     return out;
   },
-  head: () => seo("Каталог", "Каталог средств НеСдует для ремонта, герметизации, очистки и защиты ПВХ-лодок.", "/katalog"),
+  head: () => seo("Каталог: антипрокол ПВХ и средства ухода", "Купите антипрокол ПВХ, заплатки и очистители НеСдует. Цены от производителя, отправка из Москвы и доставка по России.", "/katalog"),
   loader: async ({ context }) => {
     await Promise.all([context.queryClient.ensureQueryData(catalogQuery), context.queryClient.ensureQueryData(taxonomyQuery)]);
   },
@@ -50,7 +50,7 @@ function Catalog() {
   };
 
   return (
-    <PageShell title="Каталог" lead="Средства для ремонта и ухода за ПВХ-лодками." crumbs={[{ label: "Каталог" }]}>
+    <PageShell title="Антипрокол ПВХ и средства ухода" lead="Средства для ремонта и ухода за ПВХ-лодками." crumbs={[{ label: "Каталог" }]}>
       <div className="space-y-4">
         <FilterRow label="Задача">
           <Chip to="/katalog" search={without("zadacha")} active={!search.zadacha}>Все</Chip>

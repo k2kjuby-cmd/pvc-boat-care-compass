@@ -15,7 +15,7 @@ import { Footer } from "@/components/site/Footer";
 import { Toaster } from "@/components/ui/sonner";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { settingsQuery } from "@/lib/site";
+import { settingsQuery, VERIFICATION } from "@/lib/site";
 import { organization } from "@/lib/contact-rules";
 import { CartProvider } from "@/components/catalog/CartProvider";
 
@@ -93,6 +93,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#0B0D12" },
+      { name: "yandex-verification", content: VERIFICATION.yandex },
+      { name: "google-site-verification", content: VERIFICATION.google },
     ],
     links: [
       {

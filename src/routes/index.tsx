@@ -11,7 +11,7 @@ import { SubscribeForm } from "@/components/site/SubscribeForm";
 import { WhereToBuyButtons, useHasMarketplaces } from "@/components/site/WhereToBuy";
 
 export const Route = createFileRoute("/")({
-  head: () => seo("Лодка не травит", "НеСдует — система ухода и защиты ПВХ-лодок: ремонт проколов и швов, герметизация, очистка и защита. Опт для магазинов, прокатов и мастерских.", "/"),
+  head: () => seo("Антипрокол ПВХ-лодок — НеСдует: ремонт и защита", "Антипрокол и средства ухода за ПВХ-лодками от НеСдует. Отправка из Москвы, доставка по России. Подберите средство за минуту!", "/"),
   loader: async ({ context }) => {
     await Promise.all([
       context.queryClient.ensureQueryData(settingsQuery),
@@ -41,7 +41,7 @@ function Home() {
         <div className="absolute inset-0 bg-hero-fade" />
         <div className="container-site relative flex min-h-[78vh] flex-col justify-end pb-16 pt-32 md:pb-24">
           <span className="mb-4 w-fit rounded-full border border-primary/50 bg-primary/10 px-3 py-1 text-xs uppercase tracking-widest text-primary">Система ухода за ПВХ</span>
-          <h1 className="max-w-3xl text-5xl uppercase leading-[0.95] md:text-7xl">Лодка<br />не травит</h1>
+          <h1 className="max-w-3xl text-5xl uppercase leading-[0.95] md:text-7xl">Лодка<br />не травит<span className="mt-3 block text-2xl md:text-3xl text-primary">Антипрокол для ПВХ-лодок</span></h1>
           <p className="mt-5 max-w-xl text-lg text-muted-foreground md:text-xl">Ремонт, герметизация, очистка и защита ПВХ-лодок — одна система, понятные шаги.</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg" className="shadow-glow"><Link to="/katalog">Подобрать средство <ArrowRight /></Link></Button>

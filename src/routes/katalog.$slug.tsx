@@ -27,7 +27,9 @@ export const Route = createFileRoute("/katalog/$slug")({
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [{ title: "Товар не найден — НеСдует" }, { name: "robots", content: "noindex" }] };
-    const base = seo(loaderData.name, loaderData.description || `${loaderData.name} — средство НеСдует для ПВХ-лодок.`, `/katalog/${params.slug}`);
+    const t = `${loaderData.name} для ПВХ-лодок`;
+    const lead = loaderData.description ? `${loaderData.description.replace(/\s+/g, " ").trim().slice(0, 90)}. ` : `${loaderData.name} НеСдует для ПВХ-лодок. `;
+    const base = seo(t.length > 48 ? loaderData.name : t, `${lead}Отправка из Москвы, доставка по России — заказывайте!`.replace(/\.\. /, ". "), `/katalog/${params.slug}`);
     if (loaderData.image?.startsWith("https://")) {
       base.meta.push({ property: "og:image", content: loaderData.image }, { name: "twitter:image", content: loaderData.image });
     }
