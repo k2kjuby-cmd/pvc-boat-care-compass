@@ -6,5 +6,7 @@ export const customerSchema=z.object({name:z.string().trim().min(2).max(200),pho
 export const checkoutSchema=z.object({items:cartItemsSchema,customer:customerSchema,buyer_type:z.enum(['person','organization']),delivery:z.enum(['cdek','ozon','post','pek','kit']),payment:z.enum(['yookassa','invoice'])}).superRefine((d,c)=>{if(d.buyer_type==='organization'&&(!d.customer.inn||d.customer.company.length<2))c.addIssue({code:'custom',message:'Укажите название и ИНН организации'});});
 export const minimumShortfall=(total:number,dealer:boolean,enabled=true,minimum=3000)=>dealer||!enabled?0:Math.max(0,minimum-total);
 export const canAddToCart=(status:string,sold:boolean,price:number|null)=>status==='published'&&sold&&price!=null;
+// Минимальная партия ограничивает только опт: у розничных фасовок minimum_quantity равен null.
+export const minBatchViolations=<T extends {quantity:number;minimum_quantity:number|null}>(items:T[])=>items.filter(i=>i.minimum_quantity!=null&&i.quantity<i.minimum_quantity);
 export type CartItem=z.infer<typeof cartItemsSchema>[number];
-export type CartQuote={items:{variant_id:string;product_id:string;name:string;slug:string;volume_ml:number|null;weight_g:number|null;sku:string|null;quantity:number;price:number;retail_price:number;gross_weight_g:number|null}[];total:number;is_dealer:boolean;weight_g:number|null;shortfall:number};
+export type CartQuote={items:{variant_id:string;product_id:string;name:string;slug:string;volume_ml:number|null;weight_g:number|null;sku:string|null;quantity:number;price:number;retail_price:number;gross_weight_g:number|null;minimum_quantity:number|null}[];total:number;is_dealer:boolean;weight_g:number|null;shortfall:number};

@@ -30,16 +30,16 @@ function DealerCatalog() {
   }
   return <div>
     <div className="flex flex-wrap gap-2"><Button variant="outline" onClick={excel}>Скачать прайс Excel</Button><Button variant="outline" onClick={pdf}>Скачать прайс PDF</Button><Button asChild><Link to="/korzina">Перейти в корзину</Link></Button></div>
-    <p className="mt-3 text-sm text-muted-foreground">Для дилеров минимальной суммы заказа нет. Цена пересчитывается по количеству.</p>
+    <p className="mt-3 text-sm text-muted-foreground">Для дилеров минимальной суммы заказа нет. Минимальная партия каждой фасовки обязательна. Цена пересчитывается по количеству.</p>
     {q.isError && <p className="mt-6 text-destructive">Оптовые цены недоступны.</p>}
     <div className="mt-6 divide-y divide-border">{q.data?.map(r => {
-      const n = qty[r.variant_id] ?? 1;
+      const n = qty[r.variant_id] ?? r.minimum_quantity;
       return <div key={r.variant_id} className="grid gap-3 py-5 md:grid-cols-[1fr_auto] md:items-center">
         <div className="min-w-0"><Link to="/katalog/$slug" params={{ slug: r.slug }} className="font-display">{r.name}</Link>{pack(r) && <span className="ml-2 text-sm text-muted-foreground">{pack(r)}</span>}
           <p className="mt-1"><span className="font-display text-lg">{formatPrice(r.wholesale_price)}</span> <span className="text-sm text-muted-foreground">· РРЦ {formatPrice(r.retail_price)} · мин. партия {r.minimum_quantity} шт.{r.level && ` · ${r.level}`}</span></p>
           {r.next_quantity != null && r.next_discount != null && <p className="mt-1 text-sm text-primary">ещё {r.next_quantity - n} шт. до скидки {r.next_discount}%</p>}
         </div>
-        <div className="flex items-center gap-2"><Input aria-label={`Количество ${r.name} ${pack(r)}`} className="w-24" type="number" min="1" max="1000000" value={n} onChange={e => setQty({ ...qty, [r.variant_id]: Math.max(1, Math.min(1000000, Math.floor(Number(e.target.value) || 1))) })} /><Button onClick={() => { cart.set(r.variant_id, n); toast.success('Добавлено в корзину'); }}>В корзину</Button></div>
+        <div className="flex items-center gap-2"><Input aria-label={`Количество ${r.name} ${pack(r)}`} className="w-24" type="number" min={r.minimum_quantity} max="1000000" value={n} onChange={e => setQty({ ...qty, [r.variant_id]: Math.max(r.minimum_quantity, Math.min(1000000, Math.floor(Number(e.target.value) || r.minimum_quantity))) })} /><Button onClick={() => { cart.set(r.variant_id, n); toast.success('Добавлено в корзину'); }}>В корзину</Button></div>
       </div>;
     })}</div>
   </div>;

@@ -7,6 +7,7 @@ import { PageShell } from '@/components/site/PageShell';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { quoteCart } from '@/lib/orders.functions';
+import { minBatchViolations } from '@/lib/order-rules';
 import { formatPrice, productQuery } from '@/lib/catalog';
 import { seo } from '@/lib/site';
 import { useDealerAccess } from '@/components/catalog/DealerPrice';
@@ -25,6 +26,7 @@ function CartPage() {
   const dealerAccess = useDealerAccess();
   const isDealer = dealerAccess.data === true;
   const recs = dealerAccess.isLoading ? [] : (recommendations.data?.recommended ?? []).filter(p => p.status === 'published' && (!isDealer || p.available_for_wholesale));
+  const minIssues = q.data ? minBatchViolations(q.data.items) : [];
 
   return (
     <PageShell title="Корзина" crumbs={[{ label: 'Корзина' }]}>
@@ -37,12 +39,13 @@ function CartPage() {
         <>
           <div className="grid gap-10 lg:grid-cols-[1fr_320px]">
             <div className="divide-y divide-border">
-              {(q.data?.items ?? cart.items.map(i => ({ ...i, name: 'Фасовка', slug: '', volume_ml: null, price: null }))).map(i => (
+              {(q.data?.items ?? cart.items.map(i => ({ ...i, name: 'Фасовка', slug: '', volume_ml: null, price: null, minimum_quantity: null }))).map(i => (
                 <div key={i.variant_id} className="flex flex-wrap items-center justify-between gap-4 py-5">
                   <div className="min-w-0 flex-1">
                     {i.slug ? <Link to="/katalog/$slug" params={{ slug: i.slug }} className="font-display">{i.name}</Link> : <span>{i.name}</span>}
                     {i.volume_ml && <p className="text-sm text-muted-foreground">{i.volume_ml} мл</p>}
                     {i.price != null && <p className="mt-2">{formatPrice(i.price)} / шт.</p>}
+                    {i.minimum_quantity != null && <p className="text-xs text-muted-foreground">Минимальная партия: {i.minimum_quantity} шт.</p>}
                   </div>
                   <div className="flex items-center gap-2">
                     <Button size="icon" variant="outline" aria-label={`Уменьшить ${i.name}`} onClick={() => cart.update(i.variant_id, i.quantity - 1)}><Minus /></Button>
@@ -64,9 +67,14 @@ function CartPage() {
                       <Button asChild variant="outline" className="mt-3 w-full"><Link to="/katalog">Продолжить покупки</Link></Button>
                     </>
                   )}
+                  {minIssues.length > 0 && (
+                    <div className="mt-3 space-y-1">
+                      {minIssues.map(i => <p key={i.variant_id} className="text-sm text-primary">Минимальная партия {i.name}{i.volume_ml ? `, ${i.volume_ml} мл` : ''}: {i.minimum_quantity} шт.</p>)}
+                    </div>
+                  )}
                   {q.data.weight_g != null && <p className="mt-3 text-sm text-muted-foreground">Вес: {q.data.weight_g} г</p>}
-                  <Button asChild className="mt-6 w-full" disabled={q.data.shortfall > 0 || q.isFetching}>
-                    <Link to="/oformlenie" onClick={e => { if (q.data?.shortfall) e.preventDefault(); }}>Оформить заказ</Link>
+                  <Button asChild className="mt-6 w-full" disabled={q.data.shortfall > 0 || minIssues.length > 0 || q.isFetching}>
+                    <Link to="/oformlenie" onClick={e => { if (q.data?.shortfall || minIssues.length > 0) e.preventDefault(); }}>Оформить заказ</Link>
                   </Button>
                 </>
               )}

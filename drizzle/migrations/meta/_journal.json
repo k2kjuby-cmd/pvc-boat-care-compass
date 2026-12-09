@@ -85,6 +85,13 @@
       "when": 1796334410749,
       "tag": "0011_fix_cart_wholesale_availability",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796847387819,
+      "tag": "0012_cart_quote_wholesale_min_batch",
+      "breakpoints": true
     }
   ]
 }
